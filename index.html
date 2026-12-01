@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="VANTIX — Premium Digital Agency. Websites, online stores and digital experiences for ambitious businesses.">
+<title>VANTIX | Premium Digital Agency</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #111111;
+  --panel: #191919;
+  --card: #202020;
+  --gold: #e9bd4c;
+  --gold2: #ffd76a;
+  --white: #f5f3ed;
+  --muted: #99958c;
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.sidebar {
+  width: 245px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #181818;
+  border-right: 1px solid var(--border);
+  padding: 36px 25px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 85px;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu-label {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav a {
+  padding: 14px 13px;
+  font-size: 13px;
+  color: #b9b9b9;
+  border-radius: 5px;
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--gold);
+  background: rgba(233,189,76,.12);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  font-size: 10px;
+  line-height: 2;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+main {
+  margin-left: 245px;
+}
+
+section {
+  min-height: 100vh;
+  padding: 100px 8%;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  scroll-margin-top: 20px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 55px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.description {
+  color: #aaa69d;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 550px;
+  margin-top: 25px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #111;
+}
+
+.btn-outline {
+  color: white;
+  background: transparent;
+}
+
+.btn:hover {
+  background: white;
+  color: #111;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+/* HOME */
+
+#home {
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-watermark {
+  position: absolute;
+  right: 5%;
+  top: 15%;
+  font-size: clamp(250px, 40vw, 500px);
+  font-weight: 900;
+  color: rgba(233,189,76,.055);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 45px;
+  left: 8%;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.brand-card {
+  min-height: 300px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at center, rgba(233,189,76,.15), transparent 65%),
+    #191919;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.brand-card strong {
+  font-size: 100px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.brand-card span {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #aaa;
+}
+
+/* SERVICES */
+
+.section-heading {
+  margin-bottom: 40px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 30px 25px;
+  min-height: 190px;
+  transition: .3s;
+}
+
+.service-card:hover,
+.project-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.card-number {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.service-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 15px;
+  transition: .3s;
+}
+
+.project-preview {
+  height: 180px;
+  background: linear-gradient(135deg, #453719, #171717);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.project-preview span {
+  color: var(--gold);
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.project-card small {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.project-card h3 {
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.concept-label {
+  font-size: 9px;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+/* PROCESS */
+
+.process-list {
+  margin-top: 35px;
+}
+
+.process-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 25px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.process-number {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.process-item h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.process-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.contact-info h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.contact-detail {
+  margin-bottom: 25px;
+}
+
+.contact-detail small {
+  display: block;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.contact-detail a {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.contact-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 35px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: #171717;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 15px;
+  outline: none;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group select option {
+  background: #171717;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  background: var(--gold);
+  color: #111;
+  padding: 19px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.submit-btn:hover {
+  background: white;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 8%;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+/* MOBILE */
+
+.mobile-header {
+  display: none;
+}
+
+@media(max-width: 1000px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  main {
+    margin-left: 200px;
+  }
+
+  section {
+    padding: 80px 6%;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  main {
+    margin-left: 0;
+  }
+
+  .mobile-header {
+    display: flex;
+    position: fixed;
+    z-index: 1001;
+    top: 0;
+    width: 100%;
+    background: rgba(17,17,17,.96);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 22px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-header .logo {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .menu-toggle {
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 9px 13px;
+    cursor: pointer;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 65px;
+    z-index: 1000;
+    width: 100%;
+    background: #181818;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav.open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav a {
+    padding: 14px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section {
+    min-height: auto;
+    padding: 120px 25px 85px;
+    scroll-margin-top: 60px;
+  }
+
+  #home {
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 52px;
+    letter-spacing: -3px;
+  }
+
+  h2 {
+    font-size: 39px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-card {
+    min-height: 230px;
+  }
+
+  .hero-watermark {
+    font-size: 270px;
+    top: 30%;
+    right: -5%;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  footer {
+    padding: 25px;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- DESKTOP SIDEBAR -->
+
+<aside class="sidebar">
+  <div class="logo">V<span>ANTIX</span></div>
+
+  <div class="menu-label">NAVIGATION</div>
+
+  <nav class="nav">
+    <a href="#home" class="active">⌂ &nbsp; Home</a>
+    <a href="#about">◆ &nbsp; About Us</a>
+    <a href="#services">◇ &nbsp; Services</a>
+    <a href="#projects">▣ &nbsp; Our Projects</a>
+    <a href="#process">✦ &nbsp; Our Process</a>
+    <a href="#contact">✉ &nbsp; Contact</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    PREMIUM DIGITAL AGENCY<br>
+    Digital Experiences<br>
+    © 2026 VANTIX
+  </div>
+</aside>
+
+<!-- MOBILE HEADER -->
+
+<header class="mobile-header">
+  <div class="logo">V<span>ANTIX</span></div>
+  <button class="menu-toggle" id="menuToggle">MENU ☰</button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a>
+  <a href="#about">About Us</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Our Projects</a>
+  <a href="#process">Our Process</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+<!-- 01 HOME -->
+
+<section id="home">
+  <div class="hero-watermark">V</div>
+
+  <div class="hero-content reveal">
+    <div class="eyebrow">WELCOME TO VANTIX</div>
+
+    <h1>
+      WE BUILD<br>
+      YOUR <span class="gold">DIGITAL</span><br>
+      FUTURE.
+    </h1>
+
+    <p class="description">
+      We create premium digital experiences, professional websites
+      and online stores that help ambitious businesses grow.
+    </p>
+
+    <div class="buttons">
+      <a href="#contact" class="btn btn-primary">START YOUR PROJECT ↗</a>
+      <a href="#services" class="btn btn-outline">EXPLORE SERVICES</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    DESIGN · TECHNOLOGY · DIGITAL EXCELLENCE
+  </div>
+</section>
+
+<!-- 02 ABOUT -->
+
+<section id="about">
+  <div class="about-grid">
+
+    <div class="reveal">
+      <div class="eyebrow">ABOUT US</div>
+
+      <h2>
+        MORE THAN<br>
+        JUST <span class="gold">DIGITAL.</span>
+      </h2>
+
+      <p class="description">
+        VANTIX is a digital agency focused on creating modern websites,
+        online stores and innovative digital solutions.
+        We believe every business deserves a powerful digital presence.
+      </p>
+
+      <p class="description">
+        Our approach combines design, technology and strategy
+        to create experiences that make businesses stand out
+        in the digital world.
+      </p>
+    </div>
+
+    <div class="brand-card reveal">
+      <strong>V.</strong>
+      <span>DESIGN · TECHNOLOGY · EXCELLENCE</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- 03 SERVICES -->
+
+<section id="services">
+  <div class="section-heading reveal">
+    <div class="eyebrow">WHAT WE DO</div>
+    <h2>OUR <span class="gold">SERVICES.</span></h2>
+    <p>Digital solutions designed to help your business build a stronger online presence.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="card-number">01 / WEB DESIGN</div>
+      <h3>Website Design</h3>
+      <p>Modern, premium and responsive websites designed around your brand and business goals.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-number">02 / DEVELOPMENT</div>
+      <h3>Web Development</h3>
+      <p>Professional website development with performance, usability and quality in mind.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-number">03 / E-COMMERCE</div>
+      <h3>Online Stores</h3>
+      <p>Digital stores that present products professionally and create a smooth shopping experience.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-number">04 / BRANDING</div>
+      <h3>Brand Identity</h3>
+      <p>Visual identities that communicate professionalism and brand personality.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-number">05 / DIGITAL</div>
+      <h3>Digital Solutions</h3>
+      <p>Custom digital experiences designed around specific business needs.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-number">06 / SUPPORT</div>
+      <h3>Website Support</h3>
+      <p>Updates, improvements and ongoing website maintenance.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 PROJECTS -->
+
+<section id="projects">
+
+  <div class="section-heading reveal">
+    <div class="eyebrow">OUR PORTFOLIO</div>
+    <h2>SELECTED <span class="gold">PROJECTS.</span></h2>
+    <p>A preview of the types of digital experiences VANTIX aims to create. These are concept designs, not completed client projects.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <span>LUXE.</span>
+      </div>
+      <small>FASHION / CONCEPT</small>
+      <h3>Luxury Fashion</h3>
+      <p>A premium online fashion store concept with an elegant visual identity.</p>
+      <div class="concept-label">CONCEPT PROJECT</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <span>NOVA.</span>
+      </div>
+      <small>TECHNOLOGY / CONCEPT</small>
+      <h3>Technology Brand</h3>
+      <p>A modern digital platform concept for a technology business.</p>
+      <div class="concept-label">CONCEPT PROJECT</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <span>ELITE.</span>
+      </div>
+      <small>BUSINESS / CONCEPT</small>
+      <h3>Business Website</h3>
+      <p>A professional corporate website concept focused on presenting services.</p>
+      <div class="concept-label">CONCEPT PROJECT</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 05 PROCESS -->
+
+<section id="process">
+
+  <div class="section-heading reveal">
+    <div class="eyebrow">HOW WE WORK</div>
+    <h2>OUR <span class="gold">PROCESS.</span></h2>
+    <p>Every project follows a clear process from the first conversation to delivery.</p>
+  </div>
+
+  <div class="process-list">
+
+    <div class="process-item reveal">
+      <div class="process-number">01</div>
+      <div>
+        <h3>Discovery</h3>
+        <p>We learn about your business, goals and project requirements.</p>
+      </div>
+    </div>
+
+    <div class="process-item reveal">
+      <div class="process-number">02</div>
+      <div>
+        <h3>Strategy & Design</h3>
+        <p>We develop the visual direction and plan the digital experience.</p>
+      </div>
+    </div>
+
+    <div class="process-item reveal">
+      <div class="process-number">03</div>
+      <div>
+        <h3>Development</h3>
+        <p>We build the website and implement the agreed features.</p>
+      </div>
+    </div>
+
+    <div class="process-item reveal">
+      <div class="process-number">04</div>
+      <div>
+        <h3>Launch</h3>
+        <p>We test the website, prepare it for launch and deliver the project.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 06 CONTACT -->
+
+<section id="contact">
+
+  <div class="eyebrow">LET'S WORK TOGETHER</div>
+  <h2>START YOUR <span class="gold">PROJECT.</span></h2>
+
+  <p class="description">
+    Tell us about your idea. Send a project request
+    and we will receive it through WhatsApp.
+  </p>
+
+  <div class="contact-grid">
+
+    <div class="contact-info reveal">
+      <h3>Let's create something great.</h3>
+
+      <p>
+        Have an idea or a project in mind?
+        Contact VANTIX and tell us what you need.
+      </p>
+
+      <div class="contact-detail">
+        <small>WHATSAPP</small>
+        <a href="https://wa.me/972535363006" target="_blank">
+          +972 53 536 3006
+        </a>
+      </div>
+
+      <div class="contact-detail">
+        <small>DIGITAL AGENCY</small>
+        <p>VANTIX · Israel</p>
+      </div>
+
+      <div class="contact-detail">
+        <small>WORKING TOGETHER</small>
+        <p>Websites · Online Stores · Digital Solutions</p>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="projectForm">
+
+      <div class="form-group">
+        <label>FULL NAME</label>
+        <input type="text" id="name" placeholder="Your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="email" placeholder="Your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>SELECT A SERVICE</label>
+        <select id="service" required>
+          <option value="">Choose a service</option>
+          <option>Website Design</option>
+          <option>Web Development</option>
+          <option>Online Store</option>
+          <option>Brand Identity</option>
+          <option>Digital Solutions</option>
+          <option>Website Support</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>PROJECT DETAILS</label>
+        <textarea id="details" placeholder="Tell us about your project..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        SEND REQUEST VIA WHATSAPP ↗
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 <strong>VANTIX</strong>. ALL RIGHTS RESERVED.</span>
+  <span>DESIGN · TECHNOLOGY · EXCELLENCE</span>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+
+menuToggle.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+});
+
+document.querySelectorAll('.mobile-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+  });
+});
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll('main section');
+const navLinks = document.querySelectorAll('.nav a');
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === '#' + entry.target.id
+        );
+      });
+    }
+  });
+}, { threshold: 0.35 });
+
+sections.forEach(section => navObserver.observe(section));
+
+// SCROLL ANIMATIONS
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
+});
+
+// WHATSAPP PROJECT FORM
+
+document.getElementById('projectForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const service = document.getElementById('service').value;
+  const details = document.getElementById('details').value.trim();
+
+  if (!name || !email || !service || !details) {
+    alert('Please complete all fields.');
+    return;
+  }
+
+  const message =
+    "NEW VANTIX PROJECT REQUEST\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n" +
+    "Project details: " + details;
+
+  const whatsappURL =
+    "https://wa.me/972535363006?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, '_blank');
+});
+
+</script>
+
+</body>
+</html>
